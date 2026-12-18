@@ -7,8 +7,19 @@ export interface Booking {
   party: number;
   seating: Seating;
   name: string;
+  accessNeeds: AccessNeed[];
   made: string;
 }
+
+/** Access needs a guest can tell us about when booking, so the right table is ready. */
+export const accessNeedOptions = [
+  { id: "wheelchair", label: "Wheelchair space at the table" },
+  { id: "step-free", label: "Table near the entrance, no steps" },
+  { id: "arms", label: "Chair with arms" },
+  { id: "quiet", label: "Quiet table, away from the coffee machine" },
+  { id: "dog", label: "Bringing an assistance dog" },
+] as const;
+export type AccessNeed = (typeof accessNeedOptions)[number]["id"];
 
 export const seatingOptions = ["Inside", "Outside", "Any"] as const;
 export type Seating = (typeof seatingOptions)[number];

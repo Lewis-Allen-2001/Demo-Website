@@ -15,7 +15,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en-GB" className={`${display.variable} ${body.variable}`}>
       <body>
         <a className="skip" href="#main">
-          Skip to content
+          Skip to main content
+        </a>
+        <a className="skip" href="#book">
+          Skip to booking form
         </a>
         {children}
       </body>

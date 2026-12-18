@@ -1,4 +1,5 @@
 import About from "@/components/About";
+import Access from "@/components/Access";
 import Book from "@/components/Book";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -15,6 +16,7 @@ export default function Home() {
         <About />
         <Menu />
         <Book />
+        <Access />
         <Visit />
       </main>
       <Footer />

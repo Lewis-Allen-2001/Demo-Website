@@ -14,8 +14,8 @@ export default function Visit() {
             Sheffield S3 8BD
           </p>
           <p>
-            Five minutes&apos; walk from the Shalesmoor tram stop. Bike racks out front, step-free entrance and an
-            accessible toilet.
+            Five minutes&apos; walk from the Shalesmoor tram stop, with step-free routes all the way. Bike racks out
+            front. See <a href="#access">access</a> for parking and getting in.
           </p>
           <p>
             0114 496 0123

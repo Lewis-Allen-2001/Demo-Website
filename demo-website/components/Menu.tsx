@@ -1,7 +1,9 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
-import { formatPrice, menu } from "@/lib/menu";
+import { type DietTag, formatPrice, menu } from "@/lib/menu";
+
+const tagNames: Record<DietTag, string> = { V: "vegetarian", VG: "vegan", GF: "gluten-free" };
 
 export default function Menu() {
   const [active, setActive] = useState(0);
@@ -45,7 +47,7 @@ export default function Menu() {
           ))}
         </div>
 
-        <div className="menu-panel" id="menu-panel" role="tabpanel" aria-labelledby={`tab-${active}`}>
+        <div className="menu-panel" id="menu-panel" role="tabpanel" tabIndex={0} aria-labelledby={`tab-${active}`}>
           <ul className="menu-list">
             {section.items.map((dish) => (
               <li key={dish.name}>
@@ -53,8 +55,11 @@ export default function Menu() {
                   <span>
                     {dish.name}
                     {dish.tags.map((t) => (
-                      <span key={t} className="tag">
-                        {t}
+                      <span key={t}>
+                        <span className="tag" aria-hidden="true" title={tagNames[t]}>
+                          {t}
+                        </span>
+                        <span className="sr-only">, {tagNames[t]}</span>
                       </span>
                     ))}
                   </span>

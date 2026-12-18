@@ -8,6 +8,7 @@ export default function Header() {
         <nav aria-label="Main">
           <a href="#about">About</a>
           <a href="#menu">Menu</a>
+          <a href="#access">Access</a>
           <a href="#visit">Visit</a>
           <a className="btn small" href="#book">
             Book a table

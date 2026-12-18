@@ -1,18 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { openStatus } from "@/lib/hours";
+import { useNow } from "@/lib/client-stores";
 
-/** "Open now until 4pm today". Worked out in the browser, after load, so it uses the visitor's clock, not the build's. */
+/** "Open now until 4pm today". Uses the visitor's clock (not the build's) and refreshes every minute. */
 export default function OpenNow() {
-  const [status, setStatus] = useState<ReturnType<typeof openStatus> | null>(null);
-
-  useEffect(() => {
-    const update = () => setStatus(openStatus(new Date()));
-    update();
-    const timer = setInterval(update, 60_000);
-    return () => clearInterval(timer);
-  }, []);
+  const now = useNow();
+  const status = now ? openStatus(now) : null;
 
   return (
     <p className="today" aria-live="polite">
